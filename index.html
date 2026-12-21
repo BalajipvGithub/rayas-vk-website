@@ -64,7 +64,7 @@ button{font:inherit;color:inherit}
 .cat:hover,.cat:focus-visible{transform:translateY(-8px) rotate(0deg);box-shadow:0 2px 0 var(--line),0 26px 40px -20px rgba(60,40,20,.6)}
 .cat:focus-visible{outline:3px solid var(--mustard)}
 .frame{position:relative;aspect-ratio:4/4.3;overflow:hidden;border:6px solid var(--paper2)}
-.frame img{position:absolute;inset:0;transition:opacity 1.2s ease,transform 6s ease;filter:sepia(.18) saturate(.9) contrast(1.02)}
+.frame img{position:absolute;inset:0;transition:opacity 1.2s ease,transform 6s ease;}
 .frame img.off{opacity:0}
 .cat:hover .frame img{transform:scale(1.06)}
 .frame em{position:absolute;top:10px;left:10px;background:var(--paper);color:var(--ink);font-style:normal;font-family:"Special Elite",monospace;font-size:13px;padding:4px 10px;border:1px solid var(--line)}
@@ -100,7 +100,7 @@ button{font:inherit;color:inherit}
 .piece{all:unset;cursor:zoom-in;display:block;break-inside:avoid;margin-bottom:20px;background:var(--card);padding:10px 10px 14px;border:1px solid var(--line);box-shadow:0 10px 24px -16px rgba(60,40,20,.5);opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease;width:100%}
 .piece.seen{opacity:1;transform:none}
 .piece .ph{overflow:hidden;aspect-ratio:var(--a,5/6)}
-.piece img{transition:transform .6s;filter:sepia(.12)}
+.piece img{transition:transform .6s}
 .piece:hover img{transform:scale(1.05)}
 .piece span{display:block;font-family:"Special Elite",monospace;font-size:15px;margin:10px 2px 0}
 .next{display:flex;justify-content:center;padding-bottom:70px}
@@ -370,10 +370,10 @@ function chips(){ $("chips").innerHTML=C.map(c=>`<button data-c="${c.id}" aria-c
 function openCat(c){
   cur=c;list=c.p;
   $("cTitle").textContent=c.t;$("cText").textContent=c.d;chips();
-  const asp=["5/6","4/5","1/1","5/6","3/4"];
+  const asp=["5/6"];
   $("gallery").innerHTML=c.p.map((p,i)=>`<button class="piece" data-i="${i}"><div class="ph" style="--a:${asp[i%5]}"><img src="${src(p[0])}" alt="${esc(p[1])}" loading="lazy"></div><span>${esc(p[1])}</span></button>`).join("");
   const n=C[(C.indexOf(c)+1)%C.length];$("nextCat").textContent=`Next: ${n.t} →`;$("nextCat").dataset.c=n.id;
-  watch(".piece");
+  watch(".piece");setTimeout(()=>document.querySelectorAll(".piece").forEach(p=>p.classList.add("seen")),1500);
   const ch=$("chips").querySelector('[aria-current="true"]');ch&&ch.scrollIntoView({block:"nearest",inline:"center"});
 }
 function route(){
